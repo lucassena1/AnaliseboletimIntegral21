@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Análise de ausência de NM1 do 3º trimestre</title>
+  <title>Análise de notas e recuperação trimestral</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -600,14 +600,14 @@
         display: none !important
       }
     }
-  </style>
+  .novosFiltros{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.novosFiltros label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:bold;max-width:100%}.novosFiltros input,.novosFiltros select{padding:9px;border:1px solid #cbd5e1;border-radius:8px;max-width:100%}#listaRpt table{min-width:1050px;font-size:12px}#novasNotas table{min-width:650px;font-size:13px}@media print{.novosFiltros{display:none}}</style>
 </head>
 
 <body>
   <header>
     <h1>Análise de Risco - Boletim Escolar</h1>
     <p><strong>Para analisar o boletim, gere o boletim completo da turma em:</strong> Lista de turma &gt; Detalhe da turma &gt; Boletim.</p>
-    <p>Prioriza a conferência da ausência de NM1 do 3º trimestre, além de desempenho e frequência.</p>
+    <p>Prioriza as pendências de notas do 3º trimestre e de recuperação paralela, além de desempenho e frequência.</p>
   </header>
   <main>
     <section class="card" id="calendariosIniciais">
@@ -642,7 +642,7 @@
       <input id="pdfFile" type="file" accept="application/pdf">
       <button id="btnAnalisar">Analisar boletim</button>
       <div id="status" class="status"></div>
-      <p class="small">Análise principal: ausência de NM1 do 3º trimestre em cada disciplina listada no boletim, inclusive quando a linha não tem outras notas preenchidas. Também identifica desempenho abaixo da média e componentes com faltas acima do limite.</p>
+      <p class="small">Análise principal: ausência de NM1, NM2, NM3 e 3ªMT, além de recuperação paralela trimestral. Também identifica desempenho abaixo da média e componentes com faltas acima do limite.</p>
     </section>
 
     <section id="results" class="hidden">
@@ -650,7 +650,7 @@
         <section class="card">
           <h1 style="margin-top:0">Análise de Risco - Boletim Escolar</h1>
           <p><strong>Para analisar o boletim gere o boletim completo da turma em:</strong> Lista de turma &gt; Detalhe da turma &gt; Boletim.</p>
-          <p>Prioriza a conferência da ausência de NM1 do 3º trimestre, além de desempenho e frequência.</p>
+          <p>Prioriza as pendências de notas do 3º trimestre e de recuperação paralela, além de desempenho e frequência.</p>
           <div id="turmaTitulo" class="turmaTitulo">TURMA:</div>
         </section>
 
@@ -662,18 +662,18 @@
             <div class="metric"><span>NM1 do 3º tri. completa</span><b id="totalNm1T3Completa">0</b></div>
             <div class="metric"><span>Com NM1 do 3º tri. faltando</span><b id="totalNm1T3Faltando">0</b></div>
             <div class="metric"><span>Sem qualquer NM1 lançada</span><b id="totalSemNm1T3">0</b></div>
-            <div class="metric"><span>Acima do limite de faltas</span><b id="totalFaltas">0</b></div>
+            <div class="metric"><span>Alunos sem NM2 (3º tri.)</span><b id="nnm2T3">0</b></div><div class="metric"><span>Alunos sem NM3 (3º tri.)</span><b id="nnm3T3">0</b></div><div class="metric"><span>Alunos sem 3ªMT (3º tri.)</span><b id="nmt3">0</b></div><div class="metric"><span>Acima do limite de faltas</span><b id="totalFaltas">0</b></div>
           </div>
         </section>
 
         <section class="card alertaNm3 destaque" id="relatorioNm3Faltando">
           <div class="sectionTag">ANÁLISE PRINCIPAL</div>
-          <h2>Ausência de NM1 do 3º trimestre</h2>
-          <p>Lista as disciplinas sem NM1 no 3º trimestre, considerando todas as linhas do boletim, inclusive componentes sem notas em outros trimestres. Alunos com 5 ou mais pendências recebem destaque de prioridade.</p>
-          <div id="listaNm3Faltando" class="faltandoBox"></div>
+          <h2>Ausência de notas do 3º trimestre</h2>
+          <p>Clique no nome do estudante para visualizar somente os componentes e campos pendentes (NM1, NM2, NM3 e 3ªMT).</p>
+          <div id="listaNm3Faltando" style="display:none"></div><h3>Estudantes com pendências — clique no nome</h3><div class="novosFiltros"><label>Campo <select id="fNota"><option value="">Todos</option><option>NM1</option><option>NM2</option><option>NM3</option><option>3ªMT</option></select></label></div><div id="novasNotas" class="faltandoBox"></div>
         </section>
 
-        <section class="card" id="analiseMediaAnual">
+        <section class="card alertaNm3" id="recuperacao"><div class="sectionTag">RECUPERAÇÃO PARALELA</div><h2>Atenção: estudantes com necessidade de realizar a recuperação paralela trimestral</h2><p>MA abaixo de 6 ou em branco; MT original abaixo de 6 e RPT correspondente sem registro.</p><div class="aviso"><strong>Atenção, equipe pedagógica!</strong><p>Antes do encerramento do ano letivo, é fundamental verificar se todos os estudantes com desempenho abaixo da média tiveram a oportunidade de realizar as recuperações paralelas trimestrais. As pendências identificadas deverão ser verificadas junto aos professores dos respectivos componentes curriculares.</p></div><div class="grid resumoGrid"><div class="metric"><span>Estudantes com recuperação pendente</span><b id="rp0">0</b></div><div class="metric"><span>Componentes curriculares distintos</span><b id="rp1">0</b></div><div class="metric"><span>RPT1 pendentes</span><b id="rp2">0</b></div><div class="metric"><span>RPT2 pendentes</span><b id="rp3">0</b></div><div class="metric"><span>RPT3 pendentes</span><b id="rp4">0</b></div><div class="metric"><span>Total de oportunidades pendentes</span><b id="rp5">0</b></div></div><div class="novosFiltros"><label>Recuperação <select id="fRpt"><option value="">Todas as recuperações pendentes</option><option value="1">RPT1</option><option value="2">RPT2</option><option value="3">RPT3</option></select></label><label>Média anual <select id="fMa"><option value="">Todas</option><option value="baixa">Abaixo de 6</option><option value="vazia">Sem média anual</option></select></label><label>Componente <select id="fDisc"><option value="">Todos</option></select></label><label>Estudante <input id="fAluno" placeholder="Buscar nome"></label></div><div id="listaRpt" class="faltandoBox"></div><div class="actions"><button id="btnRpt" class="btnPdf">Baixar recuperação em PDF</button></div></section><section class="card" id="analiseMediaAnual">
           <div class="sectionTag" style="background:#b91c1c">RECUPERAÇÃO NO 3º TRIMESTRE</div>
           <h2>Média parcial anual — 1º e 2º trimestres</h2>
           <p>Média calculada por disciplina: (1ªMTF + 2ªMTF) ÷ 2. Resultados abaixo de 6,0 aparecem em vermelho; médias incompletas ficam em amarelo. O filtro mostra apenas essas pendências e oculta disciplinas com média igual ou acima de 6,0.</p>
@@ -715,7 +715,7 @@
       </div>
       <section class="card exportBox">
         <h2>Baixar relatório final</h2>
-        <p>Use esta opção para baixar em PDF a análise de ausência de NM1 do 3º trimestre, as médias parciais anuais abaixo de 6, as prioridades, o resumo geral e o ranking de faltas totais.</p>
+        <p>Use esta opção para baixar em PDF a análise de ausência de notas do 3º trimestre, as recuperações paralelas, as médias parciais anuais abaixo de 6, as prioridades, o resumo geral e o ranking de faltas totais.</p>
         <div class="actions"><button id="btnPdf" class="btnPdf" type="button">Baixar dados gerados em PDF</button></div>
       </section>
     </section>
@@ -787,20 +787,17 @@
       const rows = [];
       for (let idx = 0; idx < unique.length; idx++) {
         const r = unique[idx], next = unique[idx + 1];
-        let yMin, yMax;
-        if (next) {
-          yMin = Math.min(r.y, next.y) - 1;
-          yMax = Math.max(r.y, next.y) - 1;
-          if (r.y < next.y) { yMin = r.y - 1; yMax = next.y - 1; }
-          else { yMin = next.y + 1; yMax = r.y + 1; }
-        } else { yMin = r.y - 9; yMax = r.y + 9; }
-        // inclui palavras da disciplina que quebraram em duas linhas, sem invadir a próxima disciplina
-        const bandItems = items.filter(i => i.y >= Math.min(yMin, yMax) - 0.5 && i.y <= Math.max(yMin, yMax) + 0.5);
-        const rowItems = items.filter(i => Math.abs(i.y - r.y) <= 4);
-        const discParts = bandItems.filter(i => i.x >= 35 && i.x <= 200).sort((a, b) => (Math.abs(a.y - b.y) > 2 ? (b.y - a.y) : (a.x - b.x))).map(i => i.str);
+        const prev = unique[idx-1];
+        const top = prev ? (prev.y+r.y)/2 : r.y+6;
+        const bottom = next ? (next.y+r.y)/2 : r.y-6;
+        const bandItems = items.filter(i => i.y > bottom && i.y <= top);
+        const rowItems = items.filter(i => Math.abs(i.y-r.y)<=4);
+        const discParts = bandItems.filter(i=>i.x>=35 && i.x<201).sort((a,b)=>Math.abs(a.y-b.y)>2?b.y-a.y:a.x-b.x).map(i=>i.str);
         let disciplina = clean(discParts.join(' '));
         if (!disciplina || /Disciplinas/i.test(disciplina)) continue;
         const nm3 = valueIn(rowItems, 238, 264);
+        const col = x => valueIn(rowItems,x-8,x+8);
+        const mt1=col(269), rpt1=col(291), mt2=col(401), rpt2=col(423), mt3=col(533), rpt3=col(555), nm2T3=col(489), nm3T3=col(511), ma=col(695);
         const mt = valueIn(rowItems, 262, 286);
         const mtf = valueIn(rowItems, 306, 332);
         // 2ªMTF fica aproximadamente entre x=438 e x=463.
@@ -808,7 +805,7 @@
         // 3º trimestre: NM1 fica aproximadamente entre x=465 e x=486.
         const nm1T3 = valueIn(rowItems, 464, 486);
         const faltas = valueIn(rowItems, 776, 797);
-        rows.push({ n: r.n, disciplina, nm3, mt, mtf, mtfT2, nm1T3, faltas: faltas ?? 0 });
+        rows.push({ n: r.n, disciplina, nm3, mt, mtf, mtfT2, nm1T3, nm2T3, nm3T3, mt1, mt2, mt3, rpt1, rpt2, rpt3, ma, faltas: faltas ?? 0 });
       }
       return rows;
     }
@@ -849,7 +846,7 @@
       const limiteFaltas = 10;
       return alunos.map(a => {
         // Toda disciplina listada no boletim deve ser conferida, mesmo sem notas anteriores.
-        const disciplinasAnalisaveis = a.rows.filter(r => r.disciplina);
+        const disciplinasAnalisaveis = a.rows.filter(avaliavel);
         const totalDisciplinas = disciplinasAnalisaveis.length;
         const disciplinasSemNm1T3 = disciplinasAnalisaveis.filter(r => r.nm1T3 === null).map(r => r.disciplina);
         const disciplinasComNm1T3 = disciplinasAnalisaveis.filter(r => r.nm1T3 !== null).map(r => r.disciplina);
@@ -875,7 +872,7 @@
         const faltasAltas = a.rows
           .filter(r => (Number(r.faltas) || 0) >= limiteFaltas)
           .map(r => ({ disciplina: r.disciplina, faltas: Number(r.faltas) || 0 }));
-        const situacao = emRisco.length || faltasAltas.length || disciplinasSemNm1T3.length
+        const situacao = emRisco.length || faltasAltas.length || disciplinasAnalisaveis.some(r => camposNotas.some(([k]) => r[k] === null))
           ? 'RISCO'
           : (totalDisciplinas ? 'OK' : 'A CONFERIR');
         let obs = [];
@@ -1124,8 +1121,34 @@
       return analise;
     }
 
+
+    const camposNotas=[['nm1T3','NM1'],['nm2T3','NM2'],['nm3T3','NM3'],['mt3','3ªMT']];
+    function avaliavel(r){return !!r.disciplina && !/^ESPORTE EDUCACIONAL$/i.test(norm(r.disciplina));}
+    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function notasPendentes(dados){return dados.flatMap(d=>d.rows.filter(avaliavel).map(r=>({d,r,p:camposNotas.filter(([k])=>r[k]===null).map(([,l])=>l)})).filter(x=>x.p.length));}
+    function recuperacoes(dados){return dados.flatMap(d=>{const rs=d.rows.filter(avaliavel);const vals=rs.flatMap(r=>[r.mt1,r.mt2,r.mt3,r.ma]).filter(v=>v!==null);if(vals.length && vals.every(v=>v===0))return [];return rs.filter(r=>r.ma===null||r.ma<6).map(r=>({d,r,p:[1,2,3].filter(i=>r['mt'+i]!==null&&r['mt'+i]<6&&r['rpt'+i]===null),a:[1,2,3].filter(i=>r['mt'+i]===null)})).filter(x=>x.p.length);});}
+    const notaHead=['Estudante','Componente','Pendências'];
+    const rptHead=['Estudante','Componente','Recuperações pendentes','Média anual'];
+    const notaBody=x=>[x.d.aluno,x.r.disciplina,x.p.join(', ')];
+    const rptBody=x=>[x.d.aluno,x.r.disciplina,x.p.map(i=>'RPT'+i+' (MT: '+mediaTexto(x.r['mt'+i])+')').join('; '),mediaTexto(x.r.ma)];
+    function agrupado(rows,kind){
+      const groups=new Map(); rows.forEach(x=>{if(!groups.has(x.d))groups.set(x.d,[]);groups.get(x.d).push(x);});
+      return [...groups].sort((a,b)=>b[1].reduce((n,x)=>n+x.p.length,0)-a[1].reduce((n,x)=>n+x.p.length,0)||a[0].aluno.localeCompare(b[0].aluno)).map(([d,rs])=>{
+        const count=rs.reduce((n,x)=>n+x.p.length,0);
+        return '<details class="mediaAlunoDetails" style="background:white;border:1px solid #dbe3ee;border-radius:8px;padding:12px;margin:6px 0"><summary>'+esc(d.aluno)+' — '+rs.length+' componente(s) · '+count+' pendência(s)</summary><table style="margin-top:10px"><thead><tr><th>Componente curricular</th><th>Pendências</th></tr></thead><tbody>'+rs.map(x=>'<tr><td>'+esc(x.r.disciplina)+'</td><td>'+x.p.map(i=>'<span class="miniBadge vermelho">'+esc(kind==='rpt'?'RPT'+i+' · MT '+mediaTexto(x.r['mt'+i]):i)+'</span>').join(' ')+'</td></tr>').join('')+'</tbody></table></details>';
+      }).join('')||'<p>Nenhuma pendência para este filtro.</p>';
+    }
+    function tabelaNova(head,rows,kind){return '<table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+ (rows.map(row=>'<tr>'+row.map((v,i)=>{let cl='';if(kind==='rpt'&&i>=2&&i<=8){cl=v==='-'?'mediaIncompleta':([3,5,7].includes(i)?'ok':(Number(v.replace(',','.'))<6?'mediaAbaixo':''));}if(kind==='nota'&&i>=2&&i<=5&&v==='-')cl='mediaIncompleta';return '<td class="'+cl+'">'+esc(v)+'</td>';}).join('')+'</tr>').join('')||'<tr><td colspan="'+head.length+'">Nenhuma pendência para este filtro.</td></tr>')+'</tbody></table>';}
+    function rptFiltradas(){const f=$('fRpt').value,m=$('fMa').value,c=$('fDisc').value,n=norm($('fAluno').value);const all=recuperacoes(dadosGerados);const totals=new Map();all.forEach(x=>totals.set(x.d,(totals.get(x.d)||0)+x.p.length));return all.filter(x=>(f==='aguarda'?x.a.length:f?x.p.includes(Number(f)):x.p.length)&&(!m||(m==='vazia'?x.r.ma===null:x.r.ma!==null&&x.r.ma<6))&&(!c||x.r.disciplina===c)&&norm(x.d.aluno).includes(n)).sort((a,b)=>totals.get(b.d)-totals.get(a.d)||a.d.aluno.localeCompare(b.d.aluno)||b.p.length-a.p.length);}
+    function renderNovas(){const notas=notasPendentes(dadosGerados);$('novasNotas').innerHTML=agrupado(notas.filter(x=>!$('fNota').value||x.p.includes($('fNota').value)).map(x=>({...x,p:x.p.filter(v=>!$('fNota').value||v===$('fNota').value)})),'nota');for(const [k] of camposNotas.slice(1))$('n'+k).textContent=new Set(notas.filter(x=>x.r[k]===null).map(x=>x.d)).size;const rows=rptFiltradas();const p=rows.filter(x=>x.p.length);const counts=[new Set(p.map(x=>x.d)).size,new Set(p.map(x=>x.r.disciplina)).size,...[1,2,3].map(i=>p.filter(x=>x.p.includes(i)).length),p.reduce((a,x)=>a+x.p.length,0)];counts.forEach((v,i)=>$('rp'+i).textContent=v);$('listaRpt').innerHTML=agrupado(rows.map(x=>({...x,p:x.p.filter(i=>!$('fRpt').value||i===Number($('fRpt').value))})),'rpt');}
+    function pdfNovas(doc,only=false){const all=recuperacoes(dadosGerados);const rows=only?rptFiltradas().map(x=>({...x,p:x.p.filter(i=>!$('fRpt').value||i===Number($('fRpt').value))})):all.sort((a,b)=>b.p.length-a.p.length||a.d.aluno.localeCompare(b.d.aluno));function add(title,head,body,first=false){if(!first)doc.addPage();doc.setFontSize(12);doc.setTextColor(15,47,102);doc.text(title,12,14);doc.setFontSize(8);doc.text(doc.splitTextToSize($('turmaTitulo').textContent,doc.internal.pageSize.getWidth()-24),12,20);doc.autoTable({startY:30,head:[head],body:body.length?body:[head.map((_,i)=>i?'':'Nenhuma pendência')],styles:{fontSize:7,cellPadding:1.5,overflow:'linebreak'},headStyles:{fillColor:[15,47,102]},margin:{left:10,right:10,top:12,bottom:12}});}if(!only)add('Pendências de notas do 3º trimestre',notaHead,notasPendentes(dadosGerados).map(notaBody));add('Recuperação paralela trimestral',rptHead,rows.map(rptBody),only);}
+    ['fNota','fRpt','fMa','fDisc','fAluno'].forEach(id=>$(id).addEventListener(id==='fAluno'?'input':'change',renderNovas));
+    $('btnRpt').addEventListener('click',()=>{if(!window.jspdf?.jsPDF){alert('Biblioteca PDF indisponível.');return;}const doc=new window.jspdf.jsPDF({orientation:'landscape'});pdfNovas(doc,true);doc.save('recuperacao_trimestral.pdf');});
+
     function render(dados) {
       dadosGerados = dados;
+      $("fDisc").innerHTML = '<option value="">Todos</option>'+[...new Set(dados.flatMap(d=>d.rows.filter(avaliavel).map(r=>r.disciplina)))].sort().map(v=>`<option>${esc(v)}</option>`).join('');
+      renderNovas();
       const turma = dados.find(d => d.turma && d.turma !== 'Turma não identificada')?.turma || 'Turma não identificada';
       $('turmaTitulo').textContent = `TURMA: ${turma}`;
       $('totalAlunos').textContent = dados.length;
@@ -1453,6 +1476,7 @@
       });
       y = doc.lastAutoTable.finalY + 8;
 
+      pdfNovas(doc);
       rodape();
       const nomeTurma = turma.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
       doc.save(`relatorio_risco_${nomeTurma || 'turma'}.pdf`);
